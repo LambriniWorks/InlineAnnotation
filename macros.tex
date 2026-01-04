@@ -1,0 +1,59 @@
+\usepackage{xcolor}
+\usepackage{stackengine}
+\usepackage{calc}
+
+\stackMath
+\newsavebox{\Llinebox}
+
+% ---- core engine ----
+\newcommand{\Llinecore}[3]{%
+  % #1 = color
+  % #2 = top text
+  % #3 = annotation
+  \sbox{\Llinebox}{#2}%
+  \stackunder[1pt]{%
+    \usebox{\Llinebox}%
+  }{%
+    \stackunder[1pt]{%
+      \textcolor{#1}{\rule{\wd\Llinebox}{0.3pt}}%
+    }{%
+      \parbox[t]{\wd\Llinebox}{%
+        \raggedright
+        \textcolor{#1}{\scriptsize #3}%
+      }%
+    }%
+  }%
+}
+
+\newsavebox{\LlineboxA}
+
+\newcommand{\LlinecoreAbove}[3]{%
+  % #1 = color
+  % #2 = top text
+  % #3 = annotation (ABOVE)
+  \sbox{\LlineboxA}{#2}%
+  \stackon[1pt]{%
+    \usebox{\LlineboxA}%
+  }{%
+    \stackon[1pt]{%
+      \parbox[t]{\wd\LlineboxA}{%
+        \raggedright
+        \textcolor{#1}{\scriptsize #3}%
+      }%
+    }{%
+      \textcolor{#1}{\rule{\wd\LlineboxA}{0.3pt}}%
+    }%
+  }%
+}
+
+% ---- public macros ----
+\newcommand{\Lredline}[2]{\Llinecore{red}{#1}{#2}}
+\newcommand{\Lgline}[2]{\Llinecore{green!60!black}{#1}{#2}}
+\newcommand{\Lbline}[2]{\Llinecore{blue!70!black}{#1}{#2}}
+\newcommand{\Lyline}[2]{\Llinecore{orange!90!black}{#1}{#2}}
+\newcommand{\Lpuline}[2]{\Llinecore{purple!70!black}{#1}{#2}}
+\newcommand{\Aredline}[2]{\LlinecoreAbove{red}{#1}{#2}}
+\newcommand{\Agline}[2]{\LlinecoreAbove{green!60!black}{#1}{#2}}
+\newcommand{\Abline}[2]{\LlinecoreAbove{blue!70!black}{#1}{#2}}
+\newcommand{\Ayline}[2]{\LlinecoreAbove{orange!90!black}{#1}{#2}}
+\newcommand{\Apuline}[2]{\LlinecoreAbove{purple!70!black}{#1}{#2}}
